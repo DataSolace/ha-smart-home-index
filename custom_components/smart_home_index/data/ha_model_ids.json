@@ -24,6 +24,12 @@
       "model_id": "WoTHP",
       "shi_id": "0dd0d7de-40b1-42fc-b9ca-e9006989ddcf",
       "source": "Confirmed by hand, with the devices in front of us, 2026-10-10. pySwitchbot labels WoTHP 'METER_PRO', HA calls the device 'Indoor/Outdoor Meter', SHI lists several similar meters, so none of these three sources settles it."
+    },
+    {
+      "manufacturer": "switchbot",
+      "model_id": "WoIOSensorTH",
+      "shi_id": "0dd0d7de-40b1-42fc-b9ca-e9006989ddcf",
+      "source": "The same meters as the WoTHP row. HA 2026.11 (pySwitchbot 3.1.0) reports them as WoIOSensorTH, which the library names 'Indoor/Outdoor Meter'. Moved from the candidates file, 2026-11-04."
     }
   ],
   "ignore": {

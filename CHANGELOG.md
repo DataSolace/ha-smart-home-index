@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.1.2 (2026-11-04)
+
+Ready for Home Assistant 2026.11, where HACS became the built-in Marketplace. Still works on 2026.10.
+
+- SwitchBot Indoor/Outdoor Meters match again on 2026.11. Its SwitchBot integration now reports them as `WoIOSensorTH` instead of `WoTHP`, so the alias table has a row for each code. Both point at the record that was checked by hand in October.
+- Each release now carries `smart_home_index.zip`, and the Marketplace installs from it. The Marketplace shows that file's download count on the repository page.
+- `manifest.json` lists the integration's category, `productivity_information`. The Marketplace catalog reads it from there.
+- The sidebar page no longer paints its own background. On 2026.11 the theme's panel background shows through, as on Home Assistant's own pages.
+- On 2026.11, each end-of-life Repairs issue names its config entry. Disabling the integration now hides them; before, they stayed in Repairs until the next restart. Issues you ignored stay ignored.
+- The README explains how to add the repository from the Marketplace, with a my.home-assistant.io button.
+- Tests still run on Home Assistant 2026.10.4. The test harness for 2026.11 isn't published yet, so 0.1.2 was checked by hand on a 2026.11.0 install.
+
 ## 0.1.1 (2026-10-26)
 
 Dependency and CI maintenance. The integration's code is the same as 0.1.0, and it still installs no Python packages of its own, so none of the advisories below reached a Home Assistant install through it.

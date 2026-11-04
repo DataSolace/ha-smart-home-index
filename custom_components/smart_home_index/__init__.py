@@ -12,7 +12,7 @@ import voluptuous as vol
 from homeassistant.components import frontend, panel_custom, websocket_api
 from homeassistant.components.http import StaticPathConfig
 from homeassistant.config_entries import ConfigEntry, ConfigEntryState
-from homeassistant.const import Platform
+from homeassistant.const import MAJOR_VERSION, MINOR_VERSION, Platform
 from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers import device_registry as dr, entity_registry as er, issue_registry as ir
 from homeassistant.helpers.dispatcher import async_dispatcher_send
@@ -26,6 +26,8 @@ _LOGGER = logging.getLogger(__name__)
 PLATFORMS = [Platform.SENSOR]
 HERE = Path(__file__).parent
 SIGNAL = f"{DOMAIN}_updated"
+# From 2026.11 an issue can name its config entry. Repairs then hides it while the entry is disabled.
+LINK_ISSUES = (MAJOR_VERSION, MINOR_VERSION) >= (2026, 11)
 
 
 def _load(name: str):
@@ -83,7 +85,7 @@ def _recompute(hass: HomeAssistant, entry: ConfigEntry) -> None:
     report["catalog_size"] = len(data.catalog)
     report["catalog"] = {"fetched_at": cat.fetched_at, "checked_at": cat.checked_at, "source": cat.source}
     data.report = report
-    _sync_issues(hass, report)
+    _sync_issues(hass, entry, report)
     async_dispatcher_send(hass, SIGNAL)
 
 
@@ -127,8 +129,9 @@ async def _reload(hass: HomeAssistant, entry: ConfigEntry) -> None:
     await hass.config_entries.async_reload(entry.entry_id)
 
 
-def _sync_issues(hass: HomeAssistant, report: dict) -> None:
+def _sync_issues(hass: HomeAssistant, entry: ConfigEntry, report: dict) -> None:
     wanted = set()
+    link = {"config_entry_id": entry.entry_id} if LINK_ISSUES else {}
     for g in report["end_of_life"]:
         issue_id = f"eol_{g['shi_id']}"
         wanted.add(issue_id)
@@ -144,6 +147,7 @@ def _sync_issues(hass: HomeAssistant, report: dict) -> None:
                 "replacement_url": rep["url"] if rep else "", "url": g["url"],
             },
             learn_more_url=g["compare_url"] or g["url"],
+            **link,
         )
     for (domain, issue_id) in list(ir.async_get(hass).issues):
         if domain == DOMAIN and issue_id not in wanted:
@@ -157,7 +161,7 @@ async def _register_frontend(hass: HomeAssistant, entry: ConfigEntry) -> None:
     if entry.options.get(CONF_PANEL, True) and PANEL_URL not in hass.data.get(frontend.DATA_PANELS, {}):
         await panel_custom.async_register_panel(
             hass, webcomponent_name="shi-panel", frontend_url_path=PANEL_URL, sidebar_title="Smart Home Index",
-            sidebar_icon="mdi:home-search-outline", module_url=f"{STATIC_URL}/shi-panel.js?v=8", require_admin=True,
+            sidebar_icon="mdi:home-search-outline", module_url=f"{STATIC_URL}/shi-panel.js?v=9", require_admin=True,
             config={})
 
 

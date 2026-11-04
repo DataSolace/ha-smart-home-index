@@ -1,0 +1,50 @@
+name: Release
+
+# Pushing a tag like v0.1.2 publishes the release. The Marketplace installs
+# smart_home_index.zip from it (zip_release in hacs.json) and shows that
+# asset's download count on the repository page.
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Check the tag matches manifest.json
+        run: |
+          version=$(jq -r .version custom_components/smart_home_index/manifest.json)
+          if [ "v$version" != "$GITHUB_REF_NAME" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME does not match manifest version $version"
+            exit 1
+          fi
+
+      - name: Build the zip
+        run: |
+          cd custom_components/smart_home_index
+          zip -r -X "$GITHUB_WORKSPACE/smart_home_index.zip" . -x '*__pycache__*'
+
+      - name: Take the notes from CHANGELOG.md
+        run: |
+          awk -v v="${GITHUB_REF_NAME#v}" '/^## /{p = index($0, "## " v " ") == 1; next} p' CHANGELOG.md > notes.md
+          if [ ! -s notes.md ]; then
+            echo "::error::CHANGELOG.md has no section for ${GITHUB_REF_NAME#v}"
+            exit 1
+          fi
+
+      - name: Publish the release, or attach the zip if it exists
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view "$GITHUB_REF_NAME" > /dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" smart_home_index.zip --clobber
+          else
+            gh release create "$GITHUB_REF_NAME" smart_home_index.zip \
+              --verify-tag --title "${GITHUB_REF_NAME#v}" --notes-file notes.md
+          fi

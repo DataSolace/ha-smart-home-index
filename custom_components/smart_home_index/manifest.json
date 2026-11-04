@@ -1,6 +1,7 @@
 {
   "domain": "smart_home_index",
   "name": "Smart Home Index",
+  "categories": ["productivity_information"],
   "codeowners": ["@DataSolace"],
   "config_flow": true,
   "dependencies": ["http", "frontend", "panel_custom", "websocket_api"],
@@ -10,5 +11,5 @@
   "issue_tracker": "https://github.com/DataSolace/ha-smart-home-index/issues",
   "requirements": [],
   "single_config_entry": true,
-  "version": "0.1.1"
+  "version": "0.1.2"
 }

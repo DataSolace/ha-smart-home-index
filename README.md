@@ -2,7 +2,7 @@
 
 Checks the devices in your Home Assistant against the [Smart Home Index](https://smarthomeindex.com) catalog. It tells you which of your devices are end of life and what replaced them, and which kinds of device your home doesn't have yet.
 
-**Status: 0.1.1, an early release.** It works, but it matches only part of a typical house and it isn't in the HACS store yet.
+**Status: 0.1.2, an early release.** It works, but it matches only part of a typical house. It isn't in the Marketplace catalog yet, so you add it from its link.
 
 ## What it does
 
@@ -27,11 +27,15 @@ Every link goes to Smart Home Index, never to a shop. Smart Home Index earns fro
 
 ## Install
 
-Not in the HACS store yet. Once the repository is public:
+[![Open this repository in the Marketplace of your Home Assistant.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=DataSolace&repository=ha-smart-home-index&category=integration)
 
-1. In HACS, open the menu and choose **Custom repositories**.
-2. Add `https://github.com/DataSolace/ha-smart-home-index` as an **Integration**.
+On Home Assistant 2026.11 or newer, the button above opens this repository in the Marketplace and offers to add it. To add it by hand:
+
+1. Go to Settings > Marketplace and choose **Add from link**.
+2. Enter `DataSolace/ha-smart-home-index`.
 3. Install, restart Home Assistant, then add **Smart Home Index** under Settings > Devices & services.
+
+On Home Assistant 2026.10, add the same URL in HACS under **Custom repositories** as an **Integration**. Upgrading to 2026.11 moves it into the Marketplace for you, nothing to reinstall.
 
 Needs Home Assistant 2026.10 or newer. The one option is whether to show the sidebar page; you can change it later from the integration's **Configure** button.
 

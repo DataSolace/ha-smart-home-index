@@ -107,7 +107,7 @@ class ShiPanel extends HTMLElement {
     const tab = this._tab || "overview";
     this.shadowRoot.innerHTML = `
       <style>
-        :host { display:block; background: var(--primary-background-color); min-height:100vh; color: var(--primary-text-color); font-family: var(--ha-font-family-body, Roboto, sans-serif); }
+        :host { display:block; min-height:100vh; color: var(--primary-text-color); font-family: var(--ha-font-family-body, Roboto, sans-serif); }
         .toolbar { display:flex; align-items:center; height:56px; padding:0 12px; background: var(--app-header-background-color, var(--primary-color)); color: var(--app-header-text-color, white); font-size:20px; gap:8px; }
         .toolbar .title { flex:1; }
         .toolbar .src { font-size:12px; opacity:.8; }

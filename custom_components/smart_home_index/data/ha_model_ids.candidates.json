@@ -37,15 +37,6 @@
     {
       "integration": "switchbot",
       "manufacturer": "switchbot",
-      "model_id": "WoIOSensorTH",
-      "shi_id": "0dd0d7de-40b1-42fc-b9ca-e9006989ddcf",
-      "shi_name": "SwitchBot Indoor/Outdoor Thermo-Hygrometer",
-      "confidence": "medium",
-      "evidence": "pySwitchbot 2.9.0 (the HA container's copy): SwitchbotModel value is what HA's switchbot integration writes as the device model. Library calls WoIOSensorTH 'Indoor/Outdoor Meter'. Library friendly name matches, but Tom's two Indoor/Outdoor Meters reported WoTHP, not this. See the review list."
-    },
-    {
-      "integration": "switchbot",
-      "manufacturer": "switchbot",
       "model_id": "WoTHPc",
       "shi_id": "69831db4-86a8-4778-be7f-f5e1bf7014b2",
       "shi_name": "SwitchBot Meter Pro CO2",
