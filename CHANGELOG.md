@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.3 (2026-11-04)
+
+- The alias table drops `WoTHP`. Home Assistant 2026.10 reported SwitchBot Indoor/Outdoor Meters under that code, but from 2026.11 they report `WoIOSensorTH`, which 0.1.2 already maps. pySwitchbot names `WoTHP` the Meter Pro, which Smart Home Index doesn't list, so on 2026.11 that row would have matched a Meter Pro to the wrong record. On 2026.10, Indoor/Outdoor Meters now show under "Not in SHI yet", where Link still works.
+
 ## 0.1.2 (2026-11-04)
 
 Ready for Home Assistant 2026.11, where HACS became the built-in Marketplace. Still works on 2026.10.

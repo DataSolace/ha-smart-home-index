@@ -44,8 +44,8 @@ def test_link_is_per_model_string(matcher, catalog, aliases):
     assert r["unmatched"] == []
 
 
-def test_switchbot_meter_matches_under_both_model_codes(matcher, catalog, aliases):
-    # HA 2026.10 reported the Indoor/Outdoor Meter as WoTHP; 2026.11 reports WoIOSensorTH.
+def test_switchbot_meter_matches_its_2026_11_model_code_only(matcher, catalog, aliases):
+    # HA 2026.11 reports the Indoor/Outdoor Meter as WoIOSensorTH. WoTHP is the Meter Pro, which SHI doesn't list.
     from conftest import rec
     io_meter = "0dd0d7de-40b1-42fc-b9ca-e9006989ddcf"
     cat = catalog + [rec(io_meter, "SwitchBot Indoor/Outdoor Thermo-Hygrometer", "SwitchBot", ["Environment Sensor"],
@@ -53,7 +53,8 @@ def test_switchbot_meter_matches_under_both_model_codes(matcher, catalog, aliase
     devs = [device("a", "Garage", "switchbot", "WoTHP", domain="switchbot"),
             device("b", "Outdoor", "switchbot", "WoIOSensorTH", domain="switchbot")]
     r = report(matcher, cat, aliases, devs)
-    assert [(m["shi_id"], m["matched_by"]) for m in r["matched"]] == [(io_meter, "alias table")] * 2
+    assert [(m["device_id"], m["shi_id"], m["matched_by"]) for m in r["matched"]] == [("b", io_meter, "alias table")]
+    assert [u["device_id"] for u in r["unmatched"]] == ["a"]
 
 
 def test_a_link_to_a_removed_record_falls_back_to_unmatched(matcher, catalog, aliases):

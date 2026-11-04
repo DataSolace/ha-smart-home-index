@@ -2,7 +2,7 @@
 
 Checks the devices in your Home Assistant against the [Smart Home Index](https://smarthomeindex.com) catalog. It tells you which of your devices are end of life and what replaced them, and which kinds of device your home doesn't have yet.
 
-**Status: 0.1.2, an early release.** It works, but it matches only part of a typical house. It isn't in the Marketplace catalog yet, so you add it from its link.
+**Status: 0.1.3, an early release.** It works, but it matches only part of a typical house. It isn't in the Marketplace catalog yet, so you add it from its link.
 
 ## What it does
 
