@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.1.4 (2026-12-19)
+
+Checked against Home Assistant 2026.12.2, the latest release. Still works on 2026.10 and 2026.11.
+
+- With the sidebar page turned off, reloading or removing the integration no longer logs "Removing unknown panel smart-home-index" as a warning.
+- Tests now run on Home Assistant 2026.12.2. The old harness, `pytest-homeassistant-custom-component`, stopped at 2026.10.4 and its maintainer has retired it, so the tests moved to `pytest-homeassistant`, the test package Home Assistant now publishes with each release. `home-assistant-frontend` goes from 20260930.5 to 20261125.5 to match.
+- A new test sets up the whole integration, with and without the sidebar page, unloads it and checks that nothing logs a warning.
+- The move to 2026.12 brings Pillow 13.0.0, which fixes the 37 advisories against Pillow 12.3.0 noted in 0.1.1.
+- Not fixed yet: Home Assistant 2026.12.2 pins orjson 3.13.0, which has four open advisories (GHSA-8w9h-qcf8-jg86, GHSA-gxwc-9pfr-x84p, GHSA-xx49-6mph-j9xm, GHSA-x24x-6cph-g679). No fixed orjson release is on PyPI yet. This integration installs no Python packages of its own, so it adds nothing to that.
+
 ## 0.1.3 (2026-11-04)
 
 - The alias table drops `WoTHP`. Home Assistant 2026.10 reported SwitchBot Indoor/Outdoor Meters under that code, but from 2026.11 they report `WoIOSensorTH`, which 0.1.2 already maps. pySwitchbot names `WoTHP` the Meter Pro, which Smart Home Index doesn't list, so on 2026.11 that row would have matched a Meter Pro to the wrong record. On 2026.10, Indoor/Outdoor Meters now show under "Not in SHI yet", where Link still works.

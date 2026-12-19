@@ -1,4 +1,4 @@
-"""The config flow against a real Home Assistant core. Skipped when pytest-homeassistant-custom-component is absent."""
+"""The config flow against a real Home Assistant core. Skipped when pytest-homeassistant is absent."""
 
 import json
 from unittest.mock import patch
@@ -6,7 +6,7 @@ from unittest.mock import patch
 import pytest
 
 pytest.importorskip("homeassistant")
-pytest.importorskip("pytest_homeassistant_custom_component")
+pytest.importorskip("pytest_homeassistant")
 
 from homeassistant import config_entries  # noqa: E402
 from homeassistant.data_entry_flow import FlowResultType  # noqa: E402
@@ -14,11 +14,6 @@ from homeassistant.data_entry_flow import FlowResultType  # noqa: E402
 from custom_components.smart_home_index.const import DOMAIN, FEED_URL  # noqa: E402
 
 CATALOG = json.dumps({"version": 1, "count": 1, "devices": [{"id": "a", "name": "Widget (W-1000)"}]})
-
-
-@pytest.fixture(autouse=True)
-def _custom_integrations(enable_custom_integrations):
-    yield
 
 
 async def test_setup_downloads_the_catalog_and_creates_the_entry(hass, aioclient_mock):

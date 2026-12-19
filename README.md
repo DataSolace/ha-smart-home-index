@@ -50,7 +50,7 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements-dev.txt
 .venv/bin/python -m pytest
 ```
 
-`matcher.py` (matching and ranking) and `feed.py` (downloading the catalog with ETag revalidation and an offline fallback) import nothing from Home Assistant, so their tests run with plain pytest. The config flow test uses `pytest-homeassistant-custom-component`, which needs Python 3.14, and is skipped when that package is absent.
+`matcher.py` (matching and ranking) and `feed.py` (downloading the catalog with ETag revalidation and an offline fallback) import nothing from Home Assistant, so their tests run with plain pytest. The config flow and setup tests use `pytest-homeassistant`, Home Assistant's own test package, which needs Python 3.14.2. They are skipped when that package is absent.
 
 `scripts/deploy.sh` copies the integration into a Home Assistant docker container over SSH. Its `--feed-url` option points the deployed copy at a local build of the Smart Home Index app.
 

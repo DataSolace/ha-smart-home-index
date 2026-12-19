@@ -259,7 +259,7 @@ async def ws_unignore(hass: HomeAssistant, connection, msg) -> None:
 
 
 async def async_unload_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
-    frontend.async_remove_panel(hass, PANEL_URL)
+    frontend.async_remove_panel(hass, PANEL_URL, warn_if_unknown=False)
     return await hass.config_entries.async_unload_platforms(entry, PLATFORMS)
 
 
